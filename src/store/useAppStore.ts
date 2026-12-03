@@ -119,6 +119,8 @@ interface AppState {
   aiWidth: number;
   aiOpen: boolean;
   outlineWidth: number;
+  /** 预览目录收起成窄轨，只留「目录」竖排标签。 */
+  outlineCollapsed: boolean;
 
   themeMode: ThemeMode;
   fontPreset: FontPresetId;
@@ -172,6 +174,7 @@ interface AppState {
   setAiWidth: (width: number) => void;
   toggleAi: () => void;
   setOutlineWidth: (width: number) => void;
+  toggleOutline: () => void;
 
   setThemeMode: (mode: ThemeMode) => void;
   setFontPreset: (preset: FontPresetId) => void;
@@ -220,6 +223,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   aiWidth: clamp(readPref("aiWidth", 356), 300, 560),
   aiOpen: false,
   outlineWidth: clamp(readPref("outlineWidth", 260), 180, 420),
+  outlineCollapsed: readPref("outlineCollapsed", false),
 
   themeMode: readPref<ThemeMode>("themeMode", "system"),
   fontPreset: (() => {
@@ -358,6 +362,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   toggleAi: () => set((s) => ({ aiOpen: !s.aiOpen })),
 
   setOutlineWidth: (width) => set({ outlineWidth: clamp(width, 180, 420) }),
+  toggleOutline: () => set((s) => ({ outlineCollapsed: !s.outlineCollapsed })),
 
   setThemeMode: (themeMode) => set({ themeMode }),
   setFontPreset: (fontPreset) => set({ fontPreset }),

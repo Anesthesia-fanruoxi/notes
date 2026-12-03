@@ -76,13 +76,17 @@ export default function EditorPane() {
   const editorBg = resolveEditorBackground(editorBackground);
   const livePreview = useAppStore((s) => s.livePreview);
   const outlineWidth = useAppStore((s) => s.outlineWidth);
+  const outlineCollapsed = useAppStore((s) => s.outlineCollapsed);
+  const toggleOutline = useAppStore((s) => s.toggleOutline);
   const docVersion = useAppStore((s) => s.docVersion);
   const isMarkdown = isMarkdownTab(activeTab);
   const isReadOnly = activeTab?.readOnlyFile === true;
   // 只有完整档的 Markdown 才值得再挂一个预览视图；大文件降级时保留源码。
   const hasPreview = isMarkdown && tier === "full";
   const showSource = !hasPreview || !livePreview;
-  const showOutline = hasPreview && livePreview;
+  const showOutline = hasPreview && livePreview && !outlineCollapsed;
+  /** 预览态且目录收起时，左侧留一条窄轨当作展开入口。 */
+  const showOutlineRail = hasPreview && livePreview && outlineCollapsed;
   const [outline, setOutline] = useState<Heading[]>([]);
   const [activeHeading, setActiveHeading] = useState<number | null>(null);
   const [collapsedHeadings, setCollapsedHeadings] = useState<ReadonlySet<number>>(
@@ -696,17 +700,37 @@ export default function EditorPane() {
       >
         {previewMounted && (
           <div
-            className={clsx(styles.outlineHost, showOutline && styles.outlineHostOpen)}
+            className={clsx(
+              styles.outlineHost,
+              showOutline && styles.outlineHostOpen,
+              showOutlineRail && styles.outlineHostRail,
+            )}
             style={{ "--outline-width": `${outlineWidth}px` } as CSSProperties}
-            aria-hidden={!showOutline}
+            aria-hidden={!showOutline && !showOutlineRail}
           >
-            <MarkdownOutline
-              headings={outline}
-              activeLine={activeHeading}
-              collapsed={collapsedHeadings}
-              onJump={jumpToHeading}
-              onToggle={toggleHeading}
-            />
+            {showOutline ? (
+              <MarkdownOutline
+                headings={outline}
+                activeLine={activeHeading}
+                collapsed={collapsedHeadings}
+                onJump={jumpToHeading}
+                onToggle={toggleHeading}
+                onCollapse={toggleOutline}
+              />
+            ) : showOutlineRail ? (
+              <div className={styles.outlineRail}>
+                <button
+                  type="button"
+                  className={styles.railBtn}
+                  title="展开目录"
+                  aria-label="展开目录"
+                  onClick={toggleOutline}
+                >
+                  »
+                </button>
+                <span className={styles.railLabel}>目录</span>
+              </div>
+            ) : null}
           </div>
         )}
         {previewMounted && (

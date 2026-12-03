@@ -10,6 +10,7 @@ interface Props {
   collapsed: ReadonlySet<number>;
   onJump: (line: number) => void;
   onToggle: (line: number) => void;
+  onCollapse: () => void;
 }
 
 interface NodeProps {
@@ -110,12 +111,24 @@ export default function MarkdownOutline({
   collapsed,
   onJump,
   onToggle,
+  onCollapse,
 }: Props) {
   const tree = useMemo(() => buildHeadingTree(headings), [headings]);
 
   return (
     <div className={styles.outlineInner}>
-      <div className={styles.outlineTitle}>目录</div>
+      <div className={styles.outlineTitle}>
+        <span>目录</span>
+        <button
+          type="button"
+          className={styles.outlineFold}
+          title="收起目录"
+          aria-label="收起目录"
+          onClick={onCollapse}
+        >
+          «
+        </button>
+      </div>
       <div className={styles.outlineList}>
         {tree.length === 0 && <div className={styles.outlineEmpty}>暂无标题</div>}
         {tree.map((node) => (

@@ -25,7 +25,8 @@ function splitRow(line: string): string[] {
 }
 
 function isTableSep(line: string): boolean {
-  return /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line);
+  // 与 GFM 一致：分隔单元格只需要 1 个以上减号。
+  return /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(line);
 }
 
 function shouldBreakParagraph(line: string): boolean {

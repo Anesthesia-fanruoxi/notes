@@ -97,17 +97,15 @@ const baseTheme = EditorView.theme({
   "&.cm-md-live .cm-content": {
     paddingLeft: "20px",
   },
-  // 代码块行有自己的底色，默认选区层（z-index:-1）会被底色盖住。
-  // 渲染态把选区层提到文字之上，并裁到正文内容区，避免选区盖住
-  // .cm-content 的左右内边距（表现为高亮越出代码块/末端留下小色块）。
-  // 注意：CM 的选区层默认是 0×0 的绝对定位容器，必须先撑满，
-  // clip-path 才有可裁剪的区域，否则选区会整个消失。
+  // 代码块行有自己的底色，默认选区层（z-index:-1）会被底色盖住，
+  // 渲染态把选区层提到文字之上。
+  // 不要给这一层设 width/height 和 clip-path：CM 的选区层是 0×0 的
+  // 绝对定位容器，top/left 钉在正文起点。按 100% 撑满只等于「一屏高」，
+  // 再配合 clip-path 裁剪，滚动超过一屏后裁剪框就跑到视口上方，
+  // 选区高亮被整块裁掉（选区还在，但什么都看不见）。
   "&.cm-md-live .cm-selectionLayer": {
     zIndex: "1 !important",
     pointerEvents: "none",
-    width: "100%",
-    height: "100%",
-    clipPath: "inset(0 28px 0 20px)",
   },
   "&.cm-md-live.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground": {
     backgroundColor: "var(--selection-bg) !important",

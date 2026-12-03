@@ -867,6 +867,31 @@
     visibility 0s linear 0s;
 }
 
+/* 目录收起：左侧留一条窄轨当作展开入口，形态对齐文档库收起的窄栏。 */
+.outlineHostRail {
+  flex-basis: 30px;
+  width: 30px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    flex-basis 1s cubic-bezier(0.4, 0, 0.2, 1),
+    width 1s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 1s ease,
+    visibility 0s linear 0s;
+}
+
+.outlineRail {
+  width: 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  background: var(--win);
+  border-right: 1px solid var(--border);
+}
+
 .outlineInner {
   width: var(--outline-width, 260px);
   height: 100%;
@@ -886,12 +911,35 @@
   flex: 0 0 34px;
   display: flex;
   align-items: center;
-  padding: 0 12px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 0 12px;
   border-bottom: 1px solid var(--border);
   background: var(--win);
   color: var(--fg-2);
   font-size: 11.5px;
   letter-spacing: 0.08em;
+}
+
+.outlineFold {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-3);
+  font-size: 13px;
+  cursor: default;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.outlineFold:hover {
+  background: var(--hover);
+  color: var(--fg);
 }
 
 .outlineList {

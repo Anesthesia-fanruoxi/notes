@@ -506,7 +506,8 @@ function splitCells(line: string): string[] {
 function isSeparatorRow(line: string): boolean {
   if (!line.includes("|")) return false;
   const cells = splitCells(line);
-  return cells.length > 0 && cells.every((cell) => /^:?-{2,}:?$/.test(cell));
+  // GFM 只要求每个分隔单元格至少一个减号，`| - |` 合法；写成 {2,} 会让整张表退化成纯文本。
+  return cells.length > 0 && cells.every((cell) => /^:?-+:?$/.test(cell));
 }
 
 function scanTables(doc: Text, fences: Map<number, "marker" | "body">): Map<number, TableBlock> {

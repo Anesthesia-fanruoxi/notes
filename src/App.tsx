@@ -53,6 +53,7 @@ export default function App() {
   const toggleSidebar = useAppStore((s) => s.toggleSidebar);
   const aiWidth = useAppStore((s) => s.aiWidth);
   const outlineWidth = useAppStore((s) => s.outlineWidth);
+  const outlineCollapsed = useAppStore((s) => s.outlineCollapsed);
   const themeMode = useAppStore((s) => s.themeMode);
   const fontPreset = useAppStore((s) => s.fontPreset);
   const fontSize = useAppStore((s) => s.fontSize);
@@ -309,6 +310,7 @@ export default function App() {
     writePref("sidebarCollapsedV2", sidebarCollapsed);
     writePref("aiWidth", aiWidth);
     writePref("outlineWidth", outlineWidth);
+    writePref("outlineCollapsed", outlineCollapsed);
     writePref("themeMode", themeMode);
     writePref("fontPreset", fontPreset);
     writePref("fontSize", fontSize);
@@ -322,6 +324,7 @@ export default function App() {
     sidebarCollapsed,
     aiWidth,
     outlineWidth,
+    outlineCollapsed,
     themeMode,
     fontPreset,
     fontSize,
